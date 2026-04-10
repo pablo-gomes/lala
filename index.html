@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Englify | Home</title>
+  <style>
+    :root {
+      --blue-dark: #0A2463;
+      --blue: #3E92CC;
+      --white: #FFFFFF;
+      --black: #1E1B18;
+      --green: #21FA90;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, var(--blue-dark), var(--blue));
+      min-height: 100vh;
+      color: var(--black);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: bold;
+      color: white;
+    }
+
+    .logo span {
+      color: var(--green);
+    }
+
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: white;
+    }
+
+    .search-bar {
+      width: 320px;
+      padding: 12px 20px;
+      border-radius: 50px;
+      border: none;
+      outline: none;
+      font-size: 16px;
+    }
+
+    .main-content {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 25px;
+    }
+
+    /* Meus Cursos */
+    .courses-section {
+      background: white;
+      border-radius: 20px;
+      padding: 25px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    }
+
+    .section-title {
+      font-size: 24px;
+      margin-bottom: 20px;
+      color: var(--blue-dark);
+    }
+
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .course-card {
+      border-radius: 16px;
+      padding: 20px;
+      color: white;
+      position: relative;
+      overflow: hidden;
+      height: 180px;
+      transition: transform 0.3s;
+    }
+
+    .course-card:hover {
+      transform: translateY(-8px);
+    }
+
+    .course-card.yellow { background: linear-gradient(135deg, #F4C542, #F9A825); }
+    .course-card.purple { background: linear-gradient(135deg, #9B59B6, #8E44AD); }
+    .course-card.cyan   { background: linear-gradient(135deg, #00D2FF, #3E92CC); }
+
+    .course-card h3 {
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+
+    .progress {
+      margin: 15px 0;
+    }
+
+    .progress-bar {
+      height: 8px;
+      background: rgba(255,255,255,0.3);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: white;
+      border-radius: 10px;
+    }
+
+    .continue-btn {
+      position: absolute;
+      bottom: 20px;
+      right: 20px;
+      background: white;
+      color: var(--blue-dark);
+      border: none;
+      padding: 8px 18px;
+      border-radius: 30px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    /* Próximas Lições */
+    .next-lessons {
+      background: white;
+      border-radius: 20px;
+      padding: 25px;
+      margin-top: 25px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th {
+      text-align: left;
+      padding: 12px 0;
+      color: #666;
+      font-weight: normal;
+    }
+
+    td {
+      padding: 14px 0;
+      border-top: 1px solid #eee;
+    }
+
+    .lesson-title {
+      font-weight: 500;
+    }
+
+    .teacher {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+    }
+
+    .recommended {
+      background: var(--black);
+      color: white;
+      border-radius: 20px;
+      padding: 25px;
+    }
+
+    .recommended h3 {
+      color: var(--green);
+      margin-bottom: 15px;
+    }
+
+    .more-btn {
+      background: var(--green);
+      color: var(--black);
+      border: none;
+      padding: 12px 24px;
+      border-radius: 50px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 20px;
+      width: 100%;
+    }
+
+    /* Sidebar navigation */
+    .sidebar-nav {
+      background: white;
+      border-radius: 20px;
+      padding: 20px 0;
+    }
+
+    .nav-item {
+      padding: 14px 25px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #555;
+      text-decoration: none;
+    }
+
+    .nav-item:hover, .nav-item.active {
+      background: #f8f9fa;
+      color: var(--blue-dark);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <div class="logo">Englify <span>🇬🇧</span></div>
+      
+      <input type="text" class="search-bar" placeholder="Buscar lições ou cursos...">
+
+      <div class="user-info">
+        <div style="text-align:right;">
+          <p style="font-weight:600;">Olá, Pablo!</p>
+          <p style="font-size:14px; opacity:0.9;">Nível Intermediário</p>
+        </div>
+        <div style="width:45px;height:45px;background:#21FA90;border-radius:50%;"></div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <!-- Meus Cursos -->
+      <div>
+        <h2 class="section-title" style="color:white;">Meus Cursos</h2>
+        
+        <div class="courses-grid">
+          <!-- Curso 1 -->
+          <div class="course-card yellow">
+            <h3>English for Beginners</h3>
+            <p>Vocabulário Básico</p>
+            <div class="progress">
+              <div class="progress-bar"><div class="progress-fill" style="width:65%;"></div></div>
+            </div>
+            <p style="font-size:13px;">5 de 12 lições • 65% completo</p>
+            <button class="continue-btn">Continuar</button>
+          </div>
+
+          <!-- Curso 2 -->
+          <div class="course-card purple">
+            <h3>Conversational English</h3>
+            <p>Prática de Conversação</p>
+            <div class="progress">
+              <div class="progress-bar"><div class="progress-fill" style="width:35%;"></div></div>
+            </div>
+            <p style="font-size:13px;">12 de 50 lições • 35% completo</p>
+            <button class="continue-btn">Continuar</button>
+          </div>
+
+          <!-- Curso 3 -->
+          <div class="course-card cyan">
+            <h3>Business English</h3>
+            <p>Inglês para o Trabalho</p>
+            <div class="progress">
+              <div class="progress-bar"><div class="progress-fill" style="width:85%;"></div></div>
+            </div>
+            <p style="font-size:13px;">18 de 22 lições • 85% completo</p>
+            <button class="continue-btn">Continuar</button>
+          </div>
+        </div>
+
+        <!-- Próximas Lições -->
+        <div class="next-lessons">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+            <h2 class="section-title" style="margin:0;">Próximas Lições</h2>
+            <a href="#" style="color:var(--blue); text-decoration:none;">Ver todas →</a>
+          </div>
+          
+          <table>
+            <tr>
+              <th>Lições</th>
+              <th>Professor</th>
+              <th>Duração</th>
+            </tr>
+            <tr>
+              <td class="lesson-title">01. Greetings and Introductions</td>
+              <td class="teacher">Emma Thompson</td>
+              <td>22 min</td>
+            </tr>
+            <tr>
+              <td class="lesson-title">03. Ordering Food at Restaurants</td>
+              <td class="teacher">James Carter</td>
+              <td>35 min</td>
+            </tr>
+            <tr>
+              <td class="lesson-title">05. Talking about Hobbies</td>
+              <td class="teacher">Sophie Williams</td>
+              <td>28 min</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- Sidebar -->
+      <div class="sidebar">
+        <!-- Recomendado -->
+        <div class="recommended">
+          <h3>Recomendado para você</h3>
+          <div style="background:#2A2A2A; padding:18px; border-radius:14px; margin-top:15px;">
+            <p style="color:var(--green); font-weight:bold;">Intermediate English</p>
+            <p style="margin:8px 0;">Grammar in Real Life</p>
+            <p style="font-size:13px; opacity:0.8;">Próximo nível: Avançado</p>
+          </div>
+          <button class="more-btn">Ver detalhes</button>
+        </div>
+
+        <!-- Navegação lateral -->
+        <div class="sidebar-nav">
+          <a href="#" class="nav-item active">🏠 Home</a>
+          <a href="#" class="nav-item">📚 Meus Cursos</a>
+          <a href="#" class="nav-item">📖 Lições</a>
+          <a href="#" class="nav-item">🗣️ Prática de Conversa</a>
+          <a href="#" class="nav-item">📊 Meu Progresso</a>
+          <a href="#" class="nav-item">🏆 Conquistas</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
